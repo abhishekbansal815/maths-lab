@@ -52,17 +52,17 @@ The lab is split into foundational discovery modules and advanced core library e
 ### Advanced Core Trinity Exploration
 
 - `numpy_explore.py`  
-  Advanced linear algebra operations including dense matrix solving ($Ax = b$), eigenvalues/eigenvectors computation, determinants, rank, traces, and matrix inversion.
+  Advanced linear algebra operations including dense matrix solving $\left(Ax = b\right)$, eigenvalues/eigenvectors computation, determinants, rank, traces, and matrix inversion.
 
   Also serves as an introductory playground for computational linear algebra, demonstrating how matrix transformations, determinants, eigen-structures, and numerical solvers connect abstract mathematical theory to efficient numerical implementations.
 
 - `scipy_explore.py`  
-  High-level numerical methods optimizing complex cost functions, executing adaptive Gaussian quadrature integration ($\int_{0}^{\pi} \sin(x) \, dx$), and calculating nonlinear roots (Dottie Number).
+  High-level numerical methods optimizing complex cost functions, executing adaptive Gaussian quadrature integration $\left(\int_{0}^{\pi} \sin(x) dx\right)$, and calculating nonlinear roots (Dottie Number).
 
   The module also acts as an entry point into numerical analysis concepts such as gradient-based optimization, adaptive quadrature methods, and robust root-finding algorithms.
 
 - `sympy_explore.py`  
-  Computer Algebra System (CAS) playground solving exact analytical limits ($\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e$), Taylor series expansions, symbolic derivatives, and systems of linear equations.
+  Computer Algebra System (CAS) playground solving exact analytical limits $\left(\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e\right)$, Taylor series expansions, symbolic derivatives, and systems of linear equations.
 
   Demonstrates exact symbolic computation as a contrast to floating-point numerical methods, highlighting the strengths and limitations of symbolic mathematics in scientific computing workflows.
 
