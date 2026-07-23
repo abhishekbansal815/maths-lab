@@ -1,16 +1,20 @@
 # Maths Lab 📐🚀
 
-A comprehensive mathematical sandbox exploring computational, analytical, and symbolic mathematics in Python. This repository bridges pure mathematical logic with high-performance numerical computing using the **"Maths Trinity"** (NumPy, SciPy, SymPy) along with environment benchmarking, advanced linting, and extension tooling verification.
+A comprehensive mathematical sandbox exploring computational, analytical, symbolic, statistical, and visual mathematics in Python. This repository bridges pure mathematical reasoning with high-performance numerical computing using the **"Maths Trinity"** (NumPy, SciPy, SymPy), extends into **data analysis with Pandas**, and explores **scientific visualization with Matplotlib**, while simultaneously serving as a playground for Python tooling, environment engineering, and scientific computing workflows.
 
-## 🧮 The Maths Trinity
+The long-term objective of this laboratory is to understand how abstract mathematical ideas gradually evolve into executable computational systems used in optimization, simulation, scientific computing, statistics, data science, and machine learning.
 
-This laboratory is centered around three foundational scientific computing libraries:
+## 🧮 The Mathematical Computing Foundation
 
-- **NumPy** → Efficient numerical arrays, vectorization, and linear algebra.
-- **SciPy** → Numerical analysis, optimization, integration, and root-finding algorithms.
+This laboratory currently revolves around five major scientific computing libraries:
+
+- **NumPy** → Efficient numerical arrays, vectorization, broadcasting, and linear algebra.
+- **SciPy** → Numerical analysis, optimization, integration, interpolation, and root-finding algorithms.
 - **SymPy** → Exact symbolic mathematics, algebraic manipulation, calculus, and analytical reasoning.
+- **Pandas** → Data manipulation, cleaning, aggregation, statistical summaries, feature engineering, and tabular analysis.
+- **Matplotlib** → Foundational scientific visualization library for creating publication-quality statistical and mathematical plots.
 
-Together, they form the mathematical backbone of modern scientific computing, optimization, simulation, and machine learning workflows in Python.
+Together, these libraries form the backbone of modern scientific computing, numerical mathematics, statistics, optimization, simulation, visualization, and machine learning workflows in Python.
 
 ---
 
@@ -25,9 +29,13 @@ maths-lab/
 ├── scipy_explore.py
 ├── sympy_explore.py
 ├── combined.py
+├── pandas_explore.py
+├── matplotlib_explore.py
+├── students.csv
+├── sympy_numpy_plot.png
+├── student_analysis.png
 ├── requirements.txt
-├── README.md
-└── sympy_numpy_plot.png
+└── README.md
 ```
 
 > Note: The local `.venv/` directory is intentionally omitted because virtual environments are machine-specific and are typically excluded from version control.
@@ -36,104 +44,237 @@ maths-lab/
 
 ## 🏛️ Project Architecture & Ecosystem
 
-The lab is split into foundational discovery modules and advanced core library explorations:
+The laboratory is intentionally organized as a progressive mathematical learning environment. Each script focuses on one family of computational ideas before gradually combining them into richer scientific workflows.
 
 ### Foundational Discovery & Verification
 
 - `explore.py`  
-  Environment validation script inspecting executable paths, active working directories, and Python runtimes (specifically crafted to test local Python installations and environment triggers).
+  Environment validation script inspecting executable paths, active working directories, Python runtimes, and installation verification. Designed primarily to validate Python and WSL2 development environments.
 
 - `quadratic_solver.py`  
-  Symbolic quadratic equation root solver using exact radical representations (retained explicitly to evaluate symbolic calculation capabilities).
+  Symbolic quadratic equation solver producing exact radical expressions. Serves as the first exploration into symbolic mathematics.
 
 - `matrix_calculus.py`  
-  A multi-library framework demonstrating basic NumPy 2D-array generation alongside SymPy symbolic calculus, purposefully structured to test automated import sorting and formatting behaviors.
+  Multi-library playground combining NumPy matrices with SymPy symbolic differentiation while simultaneously validating automated import formatting and development tooling.
 
-### Advanced Core Trinity Exploration
+---
 
-- `numpy_explore.py`  
-  Advanced linear algebra operations including dense matrix solving $\left(Ax = b\right)$, eigenvalues/eigenvectors computation, determinants, rank, traces, and matrix inversion.
+### Numerical Computing
 
-  Also serves as an introductory playground for computational linear algebra, demonstrating how matrix transformations, determinants, eigen-structures, and numerical solvers connect abstract mathematical theory to efficient numerical implementations.
+- `numpy_explore.py`
 
-- `scipy_explore.py`  
-  High-level numerical methods optimizing complex cost functions, executing adaptive Gaussian quadrature integration $\left(\int_{0}^{\pi} \sin(x) dx\right)$, and calculating nonlinear roots (Dottie Number).
+  Covers computational linear algebra including
 
-  The module also acts as an entry point into numerical analysis concepts such as gradient-based optimization, adaptive quadrature methods, and robust root-finding algorithms.
+  - Matrix creation
+  - Broadcasting
+  - Dense linear systems
+  - Matrix inversion
+  - Determinants
+  - Rank
+  - Trace
+  - Eigenvalues
+  - Eigenvectors
 
-- `sympy_explore.py`  
-  Computer Algebra System (CAS) playground solving exact analytical limits $\left(\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e\right)$, Taylor series expansions, symbolic derivatives, and systems of linear equations.
+  Demonstrates how abstract linear algebra becomes efficient numerical computation.
 
-  Demonstrates exact symbolic computation as a contrast to floating-point numerical methods, highlighting the strengths and limitations of symbolic mathematics in scientific computing workflows.
+---
 
-- `combined.py`  
-  The production mathematical workflow. Derives analytical gradients symbolically in SymPy, cross-compiles them into vectorized NumPy code blocks via `sp.lambdify`, evaluates them over continuous domains, and plots the dynamic gradients.
+### Numerical Analysis
 
-  Serves as a bridge between symbolic mathematics and numerical computing, illustrating a miniature version of the workflow later used by scientific computing frameworks and machine learning systems.
+- `scipy_explore.py`
+
+  Introduces classical numerical analysis through
+
+  - Function optimization
+  - Adaptive numerical integration
+  - Nonlinear equation solving
+  - Root finding
+
+  while exposing the mathematical intuition behind scientific algorithms used throughout engineering and applied mathematics.
+
+---
+
+### Symbolic Mathematics
+
+- `sympy_explore.py`
+
+  Computer Algebra System (CAS) exploration covering
+
+  - Symbolic differentiation
+  - Symbolic integration
+  - Limits
+  - Taylor Series
+  - Systems of equations
+
+  Demonstrates exact analytical computation as a complement to floating-point numerical methods.
+
+---
+
+### Symbolic → Numerical Bridge
+
+- `combined.py`
+
+  Demonstrates a miniature symbolic-to-numerical workflow:
+
+  1. Construct symbolic expressions.
+  2. Differentiate analytically.
+  3. Compile symbolic expressions into efficient NumPy functions using `sp.lambdify`.
+  4. Evaluate numerically.
+  5. Visualize the resulting functions.
+
+  This mirrors the workflow adopted by modern scientific computing libraries and machine learning frameworks.
+
+---
+
+### Statistical Data Analysis
+
+- `pandas_explore.py`
+
+  A realistic student-performance dataset is generated and analyzed to introduce practical data analysis workflows.
+
+  Topics explored include:
+
+  - Dataset creation
+  - Missing value inspection
+  - Data cleaning using median imputation
+  - Descriptive statistics
+  - Feature engineering
+  - Total and average computation
+  - Grade assignment
+  - Filtering and querying
+  - Sorting
+  - GroupBy analysis
+  - Correlation matrices
+  - CSV export
+
+  Rather than isolated toy examples, the script demonstrates a complete end-to-end tabular data workflow resembling real-world analysis pipelines.
+
+---
+
+### Scientific Visualization
+
+- `matplotlib_explore.py`
+
+  Visualizes the generated student dataset through multiple complementary plot types assembled into a single dashboard.
+
+  Current visualizations include:
+
+  - Histogram
+  - Bar Chart
+  - Scatter Plot
+  - Regression Trend Line
+  - Horizontal Bar Chart with Error Bars
+  - Box Plot
+
+  The module introduces the philosophy that different visualization techniques answer different mathematical questions rather than merely displaying data.
 
 ---
 
 ## 📚 Mathematical Concepts Covered
 
-This laboratory intentionally explores the intersection of mathematics, computation, and scientific programming through the following core concepts:
+This laboratory intentionally explores the intersection of mathematics, statistics, computation, visualization, and scientific programming.
+
+### Linear Algebra
 
 - Linear Systems of Equations
 - Matrix Transformations
-- Determinants and Rank
-- Eigenvalues and Eigenvectors
+- Determinants
+- Rank
+- Trace
+- Eigenvalues
+- Eigenvectors
+
+### Numerical Mathematics
+
 - Numerical Optimization
 - Numerical Integration
 - Root Finding
+- Floating Point Computation
+
+### Symbolic Mathematics
+
 - Symbolic Differentiation
 - Symbolic Integration
-- Taylor Series Expansions
-- Limits and Asymptotics
+- Taylor Series
+- Limits
+- Symbolic Equation Solving
 - Symbolic-to-Numerical Compilation
-- Function Visualization
 
-These topics collectively demonstrate the transition from abstract mathematical reasoning to practical numerical implementations used in modern scientific computing.
+### Statistics & Data Analysis
+
+- Dataset Inspection
+- Descriptive Statistics
+- Mean
+- Median
+- Standard Deviation
+- Correlation Matrix
+- Feature Engineering
+- Data Filtering
+- Data Aggregation
+- GroupBy Operations
+- Grade Classification
+- Missing Value Detection
+- Median Imputation
+
+### Scientific Visualization
+
+- Histograms
+- Scatter Plots
+- Bar Charts
+- Horizontal Bar Charts
+- Error Bars
+- Regression Trend Lines
+- Box Plots
+- Statistical Dashboards
+
+Collectively these topics illustrate how mathematical theory transforms into practical computational workflows used throughout modern scientific computing.
 
 ---
 
 ## 📦 Dependencies
 
-The project dependencies are maintained inside:
+Project dependencies are maintained inside:
 
 `requirements.txt`
 
-Core libraries currently used:
+Current core libraries include:
 
 - NumPy
 - SciPy
 - SymPy
+- Pandas
 - Matplotlib
 
-Additional tooling may be added in future exploration phases.
+Additional libraries will be incorporated as the laboratory expands into statistics, visualization, optimization, automatic differentiation, and machine learning.
 
 ---
 
 ## 🛠️ Development Tools & VS Code Extensions
 
-This sandbox was actively used to configure and test a modern Python developer workflow inside WSL2. The environment is verified against the following key tools and IDE extensions:
+This sandbox simultaneously served as a verification platform for configuring a modern Python development environment inside WSL2.
 
-- **Python & Jupyter:** Managed virtual environments securely via `uv` for lightning-fast workspace containment and library installations.
-- **Ruff:** Verified for blazing-fast static code analysis, auto-formatting, and strict `isort` compliance (import order enforcement during multi-library scripts like `matrix_calculus.py`).
-- **Error Lens:** Integrated to catch compilation issues, unreferenced variables, and syntax warnings directly in-line inside scripts like `explore.py`.
-- **GitLens:** Configured to monitor seamless localized version control tracing, active branch commits, and repository history tracking before syncing with remote.
+Verified tooling includes:
+
+- **Python & Jupyter:** Managed isolated virtual environments using `uv`.
+- **Ruff:** Static analysis, formatting, linting, and import organization.
+- **Error Lens:** Inline diagnostics directly inside the editor.
+- **GitLens:** Repository history, blame tracking, and Git integration.
+
+The repository therefore documents not only mathematical exploration but also reproducible scientific Python development practices.
 
 ---
 
 ## 🛠️ How to Replicate
 
-Follow these exact steps to clone, configure, and execute the entire workspace locally:
+Follow these exact steps to clone, configure, and execute the complete mathematical laboratory locally.
 
-### 1. Create Virtual Environment
+### 1. Create a Virtual Environment
 
 ```bash
 uv venv
 ```
 
-### 2. Activate Environment
+### 2. Activate the Environment
 
 ```bash
 source .venv/bin/activate
@@ -145,7 +286,7 @@ source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
 
-### 4. Run the Sandbox Scripts
+### 4. Run the Core Mathematical Exploration
 
 ```bash
 python explore.py
@@ -157,33 +298,95 @@ python sympy_explore.py
 python combined.py
 ```
 
-### 5. View Generated Graphical Output
+### 5. Run the Statistical Analysis Workflow
+
+```bash
+python pandas_explore.py
+```
+
+This generates
+
+- `students.csv`
+
+containing the cleaned and feature-engineered student dataset.
+
+### 6. Generate the Visualization Dashboard
+
+```bash
+python matplotlib_explore.py
+```
+
+This creates
+
+- `student_analysis.png`
+
+containing the complete six-panel visualization dashboard.
+
+### 7. View Generated Images
 
 ```bash
 explorer.exe sympy_numpy_plot.png
+explorer.exe student_analysis.png
 ```
 
 ---
 
 ## 📸 Generated Output
 
-The script `combined.py` generates:
+The repository currently produces two primary graphical outputs.
+
+### 1. Symbolic → Numerical Pipeline
+
+Generated by:
+
+`combined.py`
+
+Output:
 
 `sympy_numpy_plot.png`
 
-This figure visualizes both the symbolic function and its analytically derived gradient after conversion into a NumPy-compatible numerical pipeline.
+This figure visualizes both the symbolic function and its analytically derived gradient after conversion into a NumPy-compatible numerical workflow.
 
 ### Preview
 
 ![Symbolic to Numerical Pipeline Output](sympy_numpy_plot.png)
 
-Future versions of this repository may include additional screenshots, richer visual demonstrations, and interactive mathematical visualizations.
+---
+
+### 2. Student Performance Dashboard
+
+Generated by:
+
+`matplotlib_explore.py`
+
+Output:
+
+`student_analysis.png`
+
+The dashboard demonstrates multiple complementary visualization techniques applied to the same dataset.
+
+Current visualizations include:
+
+- Histogram
+- Grade Distribution
+- Maths vs Physics Scatter Plot
+- Attendance vs Average Regression Plot
+- Horizontal Bar Chart with Error Bars
+- Box Plot
+
+### Preview
+
+![Student Performance Dashboard](student_analysis.png)
+
+Future versions of this repository may include richer statistical dashboards, interactive visualizations, and comparative mathematical graphics.
 
 ---
 
 ## 🔭 Future Exploration Roadmap
 
 Potential future directions include:
+
+### Mathematical Computing
 
 - Automatic Differentiation
 - Reverse Mode Automatic Differentiation (Backpropagation)
@@ -197,22 +400,82 @@ Potential future directions include:
 - High-Dimensional Gradient Computation
 - Mathematical Foundations of Deep Learning
 
-These topics naturally extend the ideas introduced in this repository and represent the next stage in the progression from classical mathematics toward modern AI, optimization, and scientific computing systems.
+### Statistical Computing
+
+- Advanced Statistical Estimators
+- Probability Distributions
+- Statistical Inference
+- Hypothesis Testing
+- Confidence Intervals
+- Regression Analysis
+- Time Series Foundations
+
+### Data Analysis
+
+- Advanced Feature Engineering
+- Data Transformation Pipelines
+- Categorical Encoding
+- Feature Scaling
+- Exploratory Data Analysis (EDA)
+
+### Missing Data Analysis
+
+Future detailed study may include:
+
+- MCAR
+- MAR
+- MNAR
+- Mean / Median / Mode Imputation
+- Forward Fill / Backward Fill
+- Interpolation
+- KNN Imputation
+- Regression Imputation
+- Random Forest & XGBoost Imputation
+- Multiple Imputation (MICE)
+- Bayesian Imputation
+- Expectation-Maximization (EM)
+- Deep Learning Based Imputation
+
+### Scientific Visualization
+
+Future visualization libraries may include:
+
+- Seaborn
+- Plotly
+- Bokeh
+- Altair
+- Vega
+
+along with
+
+- Interactive Dashboards
+- Statistical Visualization
+- Pair Plots
+- Heatmaps
+- Distribution Visualizations
+- Correlation Visualizations
+- 3D Mathematical Plots
+- Optimization Landscapes
+
+These topics naturally extend the ideas introduced throughout this repository and represent the progression from computational mathematics toward modern scientific computing, statistics, optimization, visualization, and AI.
 
 ---
 
 ## ⭐ Repository Status
 
-Current focus areas:
+Current primary focus areas include:
 
 - Computational Mathematics
 - Scientific Computing
 - Numerical Analysis
 - Symbolic Mathematics
+- Statistical Computing
+- Data Analysis
+- Scientific Visualization
 - Python Tooling & Environment Engineering
 - Foundations for Optimization and Machine Learning
 
-This repository serves as a personal mathematical laboratory for exploring how abstract mathematical ideas transition into executable computational systems.
+This repository serves as a personal mathematical laboratory for exploring how abstract mathematical ideas transition into executable computational systems while gradually connecting mathematics, statistics, scientific computing, and machine learning.
 
 ---
 
