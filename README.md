@@ -34,6 +34,7 @@ maths-lab/
 ├── students.csv
 ├── sympy_numpy_plot.png
 ├── student_analysis.png
+├── exploration.ipynb
 ├── requirements.txt
 └── README.md
 ```
@@ -170,6 +171,26 @@ The laboratory is intentionally organized as a progressive mathematical learning
 
 ---
 
+### Interactive Scientific Exploration
+
+- `exploration.ipynb`
+
+  Jupyter notebook used to interactively explore and verify the scientific Python stack inside the `maths-lab` environment.
+
+  The notebook demonstrates:
+
+  - Scientific library version verification
+  - Symbolic integration with SymPy
+  - Automatic LaTeX rendering of mathematical expressions
+  - Inline mathematical visualization with Matplotlib
+  - Pandas-based dataset aggregation
+  - Python-loop vs NumPy-vectorized numerical computation
+  - Basic execution-time benchmarking
+
+  The notebook serves as an interactive layer connecting the repository's individual computational Python exploration scripts with exploratory scientific-computing workflows.
+
+---
+
 ## 📚 Mathematical Concepts Covered
 
 This laboratory intentionally explores the intersection of mathematics, statistics, computation, visualization, and scientific programming.
@@ -227,6 +248,16 @@ This laboratory intentionally explores the intersection of mathematics, statisti
 - Box Plots
 - Statistical Dashboards
 
+### Interactive Scientific Computing
+
+- Jupyter Notebook Workflows
+- Cell-by-Cell Interactive Execution
+- Symbolic Mathematics Rendering
+- Inline Mathematical Visualization
+- Interactive Data Exploration
+- Numerical Performance Benchmarking
+- Python-Level Iteration vs NumPy Vectorization
+
 Collectively these topics illustrate how mathematical theory transforms into practical computational workflows used throughout modern scientific computing.
 
 ---
@@ -244,6 +275,8 @@ Current core libraries include:
 - SymPy
 - Pandas
 - Matplotlib
+- JupyterLab
+- IPykernel
 
 Additional libraries will be incorporated as the laboratory expands into statistics, visualization, optimization, automatic differentiation, and machine learning.
 
@@ -255,7 +288,8 @@ This sandbox simultaneously served as a verification platform for configuring a 
 
 Verified tooling includes:
 
-- **Python & Jupyter:** Managed isolated virtual environments using `uv`.
+- **Python & Jupyter:** Managed isolated Python environments using `uv`, with JupyterLab and `ipykernel` used for interactive scientific exploration.
+- **Cursor & WSL2:** Developed and executed the interactive Jupyter workflow inside Cursor using the WSL2 Ubuntu environment and the registered `Python (maths-lab)` kernel.
 - **Ruff:** Static analysis, formatting, linting, and import organization.
 - **Error Lens:** Inline diagnostics directly inside the editor.
 - **GitLens:** Repository history, blame tracking, and Git integration.
@@ -286,7 +320,29 @@ source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
 
-### 4. Run the Core Mathematical Exploration
+### 4. Set Up JupyterLab
+
+Register the project environment as a Jupyter kernel:
+
+```bash
+python -m ipykernel install --user --name=maths-lab --display-name="Python (maths-lab)"
+```
+
+Verify the registered kernel:
+
+```bash
+jupyter kernelspec list
+```
+
+For standalone browser-based exploration:
+
+```bash
+jupyter lab --no-browser
+```
+
+Alternatively, open `exploration.ipynb` in Cursor within the WSL2 environment and select Python (maths-lab) as the notebook kernel.
+
+### 5. Run the Core Mathematical Exploration
 
 ```bash
 python explore.py
@@ -298,7 +354,7 @@ python sympy_explore.py
 python combined.py
 ```
 
-### 5. Run the Statistical Analysis Workflow
+### 6. Run the Statistical Analysis Workflow
 
 ```bash
 python pandas_explore.py
@@ -310,7 +366,7 @@ This generates
 
 containing the cleaned and feature-engineered student dataset.
 
-### 6. Generate the Visualization Dashboard
+### 7. Generate the Visualization Dashboard
 
 ```bash
 python matplotlib_explore.py
@@ -322,7 +378,7 @@ This creates
 
 containing the complete six-panel visualization dashboard.
 
-### 7. View Generated Images
+### 8. View Generated Images
 
 ```bash
 explorer.exe sympy_numpy_plot.png
@@ -333,7 +389,7 @@ explorer.exe student_analysis.png
 
 ## 📸 Generated Output
 
-The repository currently produces two primary graphical outputs.
+The repository currently produces several computational, graphical, and interactive outputs.
 
 ### 1. Symbolic → Numerical Pipeline
 
@@ -379,6 +435,12 @@ Current visualizations include:
 ![Student Performance Dashboard](student_analysis.png)
 
 Future versions of this repository may include richer statistical dashboards, interactive visualizations, and comparative mathematical graphics.
+
+---
+
+### 3. Interactive Exploration
+
+- `exploration.ipynb` — Jupyter notebook containing interactive verification and exploration of the NumPy, SciPy, SymPy, Pandas, and Matplotlib stack.
 
 ---
 
